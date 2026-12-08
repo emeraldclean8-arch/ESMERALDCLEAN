@@ -13,60 +13,53 @@ const Navigation = () => {
     { path: '/services', label: 'Services' },
     { path: '/about', label: 'About' },
     { path: '/gift-certificates', label: 'Gift Certificates' },
-    
   ];
 
   const isActive = (path) => location.pathname === path;
   const isHomePage = location.pathname === '/';
 
+  const bookButton =
+    'rounded-full border-2 border-[#c9a24a] bg-[#14432a] font-playfair italic text-xl text-[#fbf3e4] shadow-md hover:bg-[#0f3320] transition-colors';
+
   return (
-    <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm">
+    <nav className="sticky top-0 z-50 bg-[#FBF1E4] border-b border-[#c9a24a]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo - Hidden on HomePage */}
           <div className="flex-shrink-0 min-w-[120px]">
             {!isHomePage && (
-              <Link to="/" className="flex items-center gap-2 group">
-                <Logo size="md" className="shadow-sm" />
+              <Link to="/" className="flex items-center gap-2">
+                <Logo size="md" />
               </Link>
             )}
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-6 lg:gap-12">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`text-base font-medium transition-all duration-300 relative group ${
+                className={`font-serif text-lg pb-1 border-b-2 transition-colors ${
                   isActive(link.path)
-                    ? 'text-[#135E4B]'
-                    : 'text-gray-600 hover:text-[#135E4B]'
+                    ? 'border-[#b8902f] text-[#14432a]'
+                    : 'border-transparent text-[#2b2b20] hover:text-[#14432a]'
                 }`}
               >
                 {link.label}
-                <span
-                  className={`absolute -bottom-1 left-0 w-full h-0.5 bg-[#135E4B] transform origin-left transition-transform duration-300 ${
-                    isActive(link.path) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                  }`}
-                />
               </Link>
             ))}
-             <Link to="/contact">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-6 py-3 bg-[#135E4B] text-white rounded-full font-semibold shadow-lg hover:shadow-xl hover:bg-[#0f4a3a] transition-all duration-300"
-              >
-                Book Now
-              </motion.button>
+
+            <Link to="/contact" className={`${bookButton} px-8 py-2`}>
+              Book Now
             </Link>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-gray-600 hover:text-[#135E4B] transition-colors"
+            aria-label="Toggle menu"
+            className="md:hidden p-2 text-[#14432a]"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -80,7 +73,7 @@ const Navigation = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-t"
+            className="md:hidden overflow-hidden bg-[#FBF1E4] border-t border-[#c9a24a]"
           >
             <div className="px-4 py-4 space-y-3">
               {navLinks.map((link) => (
@@ -88,19 +81,21 @@ const Navigation = () => {
                   key={link.path}
                   to={link.path}
                   onClick={() => setIsOpen(false)}
-                  className={`block px-4 py-3 rounded-lg font-medium transition-all duration-300 ${
+                  className={`block px-4 py-3 rounded-lg font-serif text-lg ${
                     isActive(link.path)
-                      ? 'bg-[#135E4B] text-white'
-                      : 'text-gray-600 hover:bg-[#A1D8B5]/20'
+                      ? 'bg-[#14432a] text-[#fbf3e4]'
+                      : 'text-[#2b2b20]'
                   }`}
                 >
                   {link.label}
                 </Link>
               ))}
-              <Link to="/contact" onClick={() => setIsOpen(false)}>
-                <button className="w-full px-6 py-3 bg-[#135E4B] text-white rounded-full font-semibold shadow-lg">
-                  Book Now
-                </button>
+              <Link
+                to="/contact"
+                onClick={() => setIsOpen(false)}
+                className={`${bookButton} block text-center px-6 py-3`}
+              >
+                Book Now
               </Link>
             </div>
           </motion.div>

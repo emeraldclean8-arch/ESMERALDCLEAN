@@ -45,72 +45,35 @@ const HomePage = () => {
         <meta name="description" content="We help busy women enjoy a clean, peaceful, and healthy home without stress. Professional cleaning services with flexible scheduling." />
       </Helmet>
 
-      {/* Hero Section */}
-      <section className="relative min-h-screen w-full flex items-center overflow-hidden bg-[#F0F7F5]">
+         {/* Hero Section */}
+      <section className="relative w-full min-h-screen lg:min-h-0 lg:aspect-[1500/533] flex items-center overflow-hidden bg-[#FBF1E4]">
         <HeroImage />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }} 
-            animate={{ opacity: 1, x: 0 }} 
-            transition={{ duration: 0.8 }} 
-            className="flex flex-col items-start max-w-xl lg:max-w-2xl"
-          >
-            {/* Prominent Hero Image Section - Kept as is */}
-            <motion.div 
-              className="w-full" 
-              initial={{ opacity: 0, scale: 0.95, y: 20 }} 
-              animate={{ opacity: 1, scale: 1, y: 0 }} 
-              transition={{ duration: 0.8, ease: "easeOut" }}
+        <div className="relative z-10 w-full px-6 py-12 lg:py-0 lg:px-[10vw]">
+          <div className="max-w-[620px] lg:max-w-[32vw]">
+            <img
+              src={logo}
+              alt="Emerald Clean"
+              className="w-full aspect-[1536/570] object-cover"
+              style={{ objectPosition: 'center 30%' }}
+            />
+
+            <p className="my-4 lg:my-[1vw] text-center font-playfair italic text-3xl lg:text-[2.3vw] text-[#a87c24]">
+              — Feel the Peace. —
+            </p>
+
+            <p className="mb-8 lg:mb-[1.5vw] font-serif text-lg lg:text-[1.25vw] leading-relaxed text-[#2b2b20]">
+              Premium cleaning designed to restore harmony,  <br />elevate your space, 
+              and bring more peace into your everyday life.
+            </p>
+
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-3 rounded-full border border-[#c9a24a] bg-[#14432a] px-10 py-3 lg:px-[3vw] lg:py-[0.6vw] font-playfair italic text-2xl lg:text-[1.5vw] text-[#fbf3e4]"
             >
-              <div className="relative group overflow-hidden rounded-2xl shadow-xl max-w-sm mb-6 sm:mb-8">
-                <img src={logo} alt="Emerald Clean Serene Interior" className="w-full h-[180px] sm:h-[220px] object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </div>
-            </motion.div>
-            
-            <div className="w-full max-w-4xl ml-0 px-4 sm:px-6 p-8 sm:p-10 rounded-3xl shadow-xl">
-              <div className="space-y-6">
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-playfair text-[#007A5E] font-bold leading-tight">
-                  Less chaos, more clarity, more happiness.
-                </h1>
-
-                <p className="text-lg sm:text-xl text-gray-700 leading-relaxed font-bold">
-                  We create clarity in your home through thorough cleaning and thoughtful organization that elevate the energy of your space. A calm home opens space for well-being, connection, and a more fulfilling life.
-                </p>
-
-                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-4">
-                  <Link to="/contact">
-                    <Button variant="primary" size="lg" className="px-8 py-4 text-lg bg-[#007A5E] text-[#FDFBF7] hover:bg-[#00624b] shadow-lg hover:shadow-xl transition-all duration-300 rounded-full">
-                      Book Your Cleaning
-                    </Button>
-                  </Link>
-
-                  <Link to="/gift-certificates">
-                    <Button variant="primary" size="lg" className="px-8 py-4 text-lg bg-[#10b981] text-white hover:bg-[#059669] shadow-lg hover:shadow-xl transition-all duration-300 rounded-full flex items-center gap-2">
-                      <Gift className="w-5 h-5" />
-                      Buy a Gift
-                    </Button>
-                  </Link>
-                  
-                  <Link to="/services" className="flex items-center gap-1 text-[#007A5E] font-medium hover:underline group ml-2 mt-2 sm:mt-0">
-                    See Services
-                    <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
-
-                {/* Benefits - Updated colors for light background */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-[#007A5E]/10 mt-6">
-                  {benefits.map((benefit, index) => (
-                    <div key={index} className="flex items-center gap-2 text-[#6B6157]">
-                      <CheckCircle className="w-5 h-5 text-[#007A5E] flex-shrink-0" />
-                      <span className="text-sm font-medium">{benefit}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </motion.div>
+              Book Now <ArrowRight className="w-5 h-5" />
+            </Link>
+          </div>
         </div>
       </section>
 

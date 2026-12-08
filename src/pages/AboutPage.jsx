@@ -79,7 +79,7 @@ const AboutPage = () => {
         {/* SECTION 1: HERO */}
         <section className="relative h-screen w-full overflow-hidden flex items-center justify-center">
           <motion.div initial="hidden" animate="visible" variants={fadeIn} className="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1649083048337-4aeb6dda80bb" alt="Bright clean home for families" className="w-full h-full object-cover" />
+            <img src="assets/imagen_nueva.jpg" alt="Bright clean home for families" className="w-full h-full object-cover" />
             {/* Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-b from-[#007A5E]/40 via-[#007A5E]/20 to-[#FDFBF7]" />
           </motion.div>
