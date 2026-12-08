@@ -7,7 +7,44 @@ import Button from '@/components/Button';
 import HeroImage from '@/components/HeroImage';
 import logo from '@/assets/logo.png'; // <- sustitúyelo por logo-emerald-clean.png (fondo transparente)
 
-const HomePage = () => {
+const HomePage = () => { const GoldDivider = () => {
+  return (
+    <div className="relative flex items-center justify-center h-12 bg-[#FBF1E4] overflow-hidden">
+      {/* Línea dorada */}
+      <div className="relative w-full max-w-5xl h-[1px] bg-gradient-to-r from-transparent via-[#C9A24A]/50 to-transparent">
+        {/* Luz dorada en movimiento */}
+        <motion.div
+          className="absolute top-0 left-0 h-full w-40"
+          style={{
+            background:
+              "linear-gradient(90deg, transparent, #F5D98B, #FFFFFF, #C9A24A, transparent)",
+            boxShadow: "0 0 15px 3px rgba(201,162,74,0.5)"
+          }}
+          animate={{ x: ["-160px", "900px"] }}
+          transition={{
+            duration: 3.5,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+        />
+      </div>
+
+      {/* Detalle central */}
+      <motion.div
+        className="absolute w-3 h-3 rotate-45 border border-[#C9A24A] bg-[#FBF1E4]"
+        animate={{
+          opacity: [0.5, 1, 0.5],
+          scale: [0.8, 1.2, 0.8]
+        }}
+        transition={{
+          duration: 2.5,
+          repeat: Infinity,
+          ease: "easeInOut"
+        }}
+      />
+    </div>
+  );
+};
   const navigate = useNavigate();
   const benefits = ['Professional & Trusted Cleaners', 'Satisfaction Guaranteed'];
 
@@ -71,7 +108,7 @@ const HomePage = () => {
             </p>
 
             <p className="mb-6 lg:mb-[1.5vw] font-serif text-base sm:text-lg lg:text-[1.25vw] leading-relaxed text-[#2b2b20]">
-              Premium cleaning designed to restore harmony, elevate your space, and bring more peace into your everyday life.
+              Premium cleaning designed to restore harmony, <br /> elevate your space, and bring more peace into your everyday life.
             </p>
 
             <Link
@@ -83,10 +120,10 @@ const HomePage = () => {
           </div>
         </div>
       </section>
-
+  <GoldDivider />
       {/* Introduction Section */}
-      <section className="py-24 bg-gradient-to-b from-white to-[#CCDCDB]/20 relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-24 bg-[#FBF1E4] from-white to-[#CCDCDB]/20 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> 
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -94,7 +131,7 @@ const HomePage = () => {
             transition={{ duration: 0.8 }}
             className="max-w-4xl mx-auto text-center space-y-8"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#A1D8B5]/20 rounded-full text-[#135E4B] text-sm font-semibold">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#FBF1E4] /20 rounded-full text-[#135E4B] text-sm font-semibold">
               <Heart className="w-4 h-4" />
               <span>Caring for Your Home</span>
             </div>
@@ -129,9 +166,9 @@ const HomePage = () => {
           </motion.div>
         </div>
       </section>
-
+<GoldDivider />
       {/* Reviews */}
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-[#FBF1E4] ">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Title */}

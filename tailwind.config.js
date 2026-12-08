@@ -50,6 +50,22 @@ module.exports = {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))',
 				},
+
+				/* ===== Paleta Emerald Clean ===== */
+				cream: '#ffeacf',        // navbar, hero, fondos cálidos
+				ivory: '#f2e8d0',        // blanco cálido (secciones, tarjetas)
+				pine: {                  // verde de marca (botones, títulos, números)
+					DEFAULT: '#14432a',
+					dark: '#0f3320',     // hover
+				},
+				gold: {
+					DEFAULT: '#c9a24a',  // bordes, líneas, estrellas
+					deep: '#a87c24',     // eslogan, detalles
+				},
+				ink: {
+					DEFAULT: '#2b2b20',  // títulos y texto principal
+					soft: '#4a4a3c',     // párrafos
+				},
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
