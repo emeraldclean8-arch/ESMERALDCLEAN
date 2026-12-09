@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import Logo from '@/components/Logo';
 
+
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
@@ -13,6 +14,8 @@ const Navigation = () => {
     { path: '/services', label: 'Services' },
     { path: '/about', label: 'About' },
     { path: '/gift-certificates', label: 'Gift Certificates' },
+    { path: '/booking', label: 'Booking' },
+
   ];
 
   const isActive = (path) => location.pathname === path;
