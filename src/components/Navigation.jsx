@@ -54,7 +54,7 @@ const Navigation = () => {
             ))}
 
             <Link to="/contact" className={`${bookButton} px-8 py-2`}>
-              Book Now
+            Contact
             </Link>
           </div>
 
@@ -98,7 +98,7 @@ const Navigation = () => {
                 onClick={() => setIsOpen(false)}
                 className={`${bookButton} block text-center px-6 py-3`}
               >
-                Book Now
+               Contact
               </Link>
             </div>
           </motion.div>

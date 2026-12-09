@@ -194,7 +194,7 @@ const HomePage = () => {
                 to="/contact"
                 className="inline-flex items-center gap-3 rounded-full border border-[#C9A24A] bg-[#14432A] px-10 py-3 lg:px-[3vw] lg:py-[0.6vw] font-playfair italic text-2xl lg:text-[1.5vw] text-[#FBF3E4] shadow-md hover:bg-[#1B5839] hover:shadow-lg transition-all duration-300"
               >
-                Book Now
+               Contact 
                 <ArrowRight className="w-5 h-5" />
               </Link>
 

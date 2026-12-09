@@ -87,7 +87,7 @@ const Footer = () => {
               </Link>
 
               <Link to="/contact" className="hover:text-[#A87C24] transition-colors">
-                Book Now
+                Contact
               </Link>
             </div>
           </div>
