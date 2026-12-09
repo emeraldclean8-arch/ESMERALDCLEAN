@@ -1,15 +1,15 @@
-
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
 import { Heart, Star, Sparkles, Home, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
+import whyImg from '../assets/about-why.jpg';
+import founderImg from '../assets/about-founder.jpg';
 import meticulouscare from '../assets/meticulouscare.jpg';
 import modernserenity from '../assets/modernserenity.jpg';
 import familyflourishing from '../assets/familyabout.jpg';
 import restoringbalance from '../assets/restoringbalance.jpg';
-import aboutHero from '../assets/about-hero.png'; 
+import aboutHero from '../assets/about-hero.png';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -172,181 +172,137 @@ const AboutPage = () => {
         </section>
 
         {/* OUR WHY */}
-        <section className="py-20 lg:py-28 relative overflow-hidden">
-          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <section className="relative overflow-hidden bg-[#FBF1E4]">
+          {/* Foto: arriba en móvil, a la derecha en ordenador */}
+          <div className="relative w-full aspect-[4/3] lg:aspect-auto lg:absolute lg:inset-y-0 lg:right-0 lg:w-[65%]">
+            <img
+              src={whyImg}
+              alt="Cozy living room with white hydrangeas"
+              loading="lazy"
+              className="w-full h-full object-cover object-center"
+            />
+            <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#FBF1E4] via-[#FBF1E4]/70 to-transparent" />
+            <div className="lg:hidden absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#FBF1E4] to-transparent" />
+          </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24 items-center">
+          <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12 lg:py-24">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: '-100px' }}
+              variants={staggerContainer}
+              className="lg:max-w-[46%]"
+            >
+              <SectionLabel>Our Why</SectionLabel>
 
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-100px' }}
+              <motion.h2
                 variants={fadeInUp}
-                className="relative lg:sticky lg:top-32"
+                className="font-playfair text-3xl sm:text-4xl lg:text-5xl text-[#14432A] leading-tight mb-8"
               >
-                <div className="relative rounded-[2rem] overflow-hidden shadow-xl aspect-[3/4] border-[5px] border-white">
-                  <img
-                    src="/assets/about-hero.png"
-                    alt="A woman enjoying a peaceful home"
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-1000 hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-[#135E4B]/10 mix-blend-multiply" />
-                </div>
+                A deeper purpose behind <span className="italic">every</span> detail.
+              </motion.h2>
 
-                <div className="absolute -bottom-8 -left-8 w-48 h-48 rounded-full bg-[#C9A24A]/15 blur-3xl -z-10" />
-
-                <div className="absolute -bottom-5 right-5 sm:right-8 bg-[#FFFCF6] shadow-lg rounded-xl px-6 py-4 border border-[#C9A24A]/30">
-                  <p className="font-playfair italic text-[#135E4B] text-lg">
-                    A home that feels like you.
-                  </p>
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-100px' }}
-                variants={staggerContainer}
-                className="lg:pt-6"
-              >
-                <SectionLabel>Our Why</SectionLabel>
-
-                <motion.h2
-                  variants={fadeInUp}
-                  className="font-playfair text-4xl md:text-5xl text-[#14432A] leading-tight mb-8"
-                >
-                  A deeper purpose behind every detail.
-                </motion.h2>
-
-                <div className="space-y-5">
-                  {ourWhyParagraphs.map((paragraph, index) => (
-                    <motion.div key={index} variants={fadeInUp}>
-                      <p className="text-base md:text-lg font-light leading-[1.9] text-[#655B51]">
-                        {paragraph}
-                      </p>
-
-                      {index !== ourWhyParagraphs.length - 1 && (
-                        <div className="pt-5 flex justify-start">
-                          <div className="w-10 h-px bg-[#C9A24A]/50" />
-                        </div>
-                      )}
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-
-            </div>
+              <div className="space-y-4">
+                {ourWhyParagraphs.map((paragraph, index) => (
+                  <motion.p
+                    key={index}
+                    variants={fadeInUp}
+                    className={`font-serif text-base lg:text-[17px] leading-[1.75] text-[#3f372f] ${
+                      index === ourWhyParagraphs.length - 1 ? 'font-bold italic' : ''
+                    }`}
+                  >
+                    {paragraph}
+                  </motion.p>
+                ))}
+              </div>
+            </motion.div>
           </div>
         </section>
-
-        <div className="px-6">
-          <GoldDivider />
-        </div>
 
         {/* FOUNDER MESSAGE */}
-        <section className="py-20 lg:py-28 bg-gradient-to-br from-[#FFFCF6] to-[#F5EBDD] relative overflow-hidden">
-          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <section className="relative overflow-hidden bg-[#FBF1E4]">
+          {/* Foto: arriba en móvil, a la izquierda en ordenador */}
+          <div className="relative w-full aspect-[4/3] lg:aspect-auto lg:absolute lg:inset-y-0 lg:left-0 lg:w-[55%]">
+            <img
+              src={founderImg}
+              alt="Mug with a house and heart next to white hydrangeas"
+              loading="lazy"
+              className="w-full h-full object-cover object-center"
+            />
+            <div className="hidden lg:block absolute inset-0 bg-gradient-to-l from-[#FBF1E4] via-[#FBF1E4]/50 to-transparent" />
+            <div className="lg:hidden absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#FBF1E4] to-transparent" />
+          </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24 items-center">
+          <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12 lg:py-24">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: '-100px' }}
+              variants={staggerContainer}
+              className="lg:ml-auto lg:max-w-[48%]"
+            >
+              <SectionLabel>A Message From The Founder</SectionLabel>
 
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-100px' }}
-                variants={staggerContainer}
-                className="order-2 lg:order-1 lg:pt-6"
-              >
-                <SectionLabel>A Message From The Founder</SectionLabel>
-
-                <motion.h2
-                  variants={fadeInUp}
-                  className="font-playfair text-4xl md:text-5xl text-[#14432A] leading-tight mb-8"
-                >
-                  You don't have to do it all alone.
-                </motion.h2>
-
-                <div className="space-y-5">
-                  {founderParagraphs.map((paragraph, index) => (
-                    <motion.div key={index} variants={fadeInUp}>
-                      <p
-                        className={`font-light leading-[1.9] ${
-                          index === founderParagraphs.length - 1
-                            ? 'font-playfair italic text-[#135E4B] text-2xl mt-8'
-                            : 'text-base md:text-lg text-[#655B51]'
-                        }`}
-                      >
-                        {paragraph}
-                      </p>
-
-                      {index !== founderParagraphs.length - 1 && (
-                        <div className="pt-5">
-                          <div className="w-10 h-px bg-[#C9A24A]/50" />
-                        </div>
-                      )}
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-100px' }}
+              <motion.h2
                 variants={fadeInUp}
-                className="order-1 lg:order-2 relative"
+                className="font-playfair text-3xl sm:text-4xl lg:text-5xl text-[#14432A] leading-tight mb-8"
               >
-                <div className="relative rounded-[2rem] overflow-hidden shadow-xl aspect-[3/4] border-[5px] border-white lg:translate-y-8">
-                  <img
-                    src="https://horizons-cdn.hostinger.com/6904378e-0247-435a-a34e-dce1deb8a5cf/6109b26e41ebcbfc886fb9f98953c885-IwTS3.jpg"
-                    alt="Thoughtful cleaning and home care"
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-1000 hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#135E4B]/25 to-transparent" />
-                </div>
+                You don't have to do it{' '}
+                <span className="italic text-[#135E4B]">all</span> alone.
+              </motion.h2>
 
-                <div className="absolute -top-8 -right-8 w-48 h-48 rounded-full bg-[#135E4B]/10 blur-3xl -z-10" />
-
-                <div className="absolute top-6 left-6 bg-[#FFFCF6]/90 backdrop-blur-sm rounded-full p-4 shadow-md">
-                  <Heart className="w-6 h-6 text-[#C9A24A]" />
-                </div>
-              </motion.div>
-
-            </div>
+              <div className="space-y-4">
+                {founderParagraphs.map((paragraph, index) => {
+                  const isSignature = index === founderParagraphs.length - 1;
+                  const isHighlight = index === 2;
+                  return (
+                    <motion.p
+                      key={index}
+                      variants={fadeInUp}
+                      className={
+                        isSignature
+                          ? 'font-playfair italic text-[#14432A] text-xl sm:text-2xl pt-4'
+                          : `font-serif text-base lg:text-[17px] leading-[1.75] text-[#3f372f] ${
+                              isHighlight ? 'font-bold italic' : ''
+                            }`
+                      }
+                    >
+                      {paragraph}
+                    </motion.p>
+                  );
+                })}
+              </div>
+            </motion.div>
           </div>
         </section>
 
-        <div className="px-6">
-          <GoldDivider />
-        </div>
-
         {/* GALLERY */}
-        <section className="py-20 lg:py-28 bg-[#14432A] text-[#FBF1E4] relative overflow-hidden">
-
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#C9A24A]/5 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#C9A24A]/5 rounded-full blur-3xl" />
-
-          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-
+        <section className="py-14 lg:py-20 bg-[#FBF1E4]">
+          <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
             <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeInUp}
-              className="text-center mb-14 lg:mb-16"
+              className="text-center mb-10 lg:mb-12"
             >
-              <span className="text-[#D8BD83] uppercase tracking-[0.25em] text-xs sm:text-sm font-medium">
-                The Emerald Difference
-              </span>
+              <div className="flex items-center justify-center gap-4 mb-3">
+                <span className="h-px w-10 sm:w-24 bg-[#C9A24A]" />
+                <span className="font-playfair italic text-lg sm:text-xl text-[#51483F]">
+                  Thoughtful cleaning and home care
+                </span>
+                <span className="h-px w-10 sm:w-24 bg-[#C9A24A]" />
+              </div>
 
-              <h2 className="font-playfair text-4xl md:text-5xl text-white mt-5 mb-6">
-                Real Homes, Real Care
+              <h2 className="font-playfair text-3xl sm:text-4xl lg:text-5xl text-[#14432A]">
+                The Emerald Difference
               </h2>
 
-              <div className="w-20 h-px bg-[#C9A24A] mx-auto mb-6" />
+              <p className="font-playfair italic text-xl sm:text-2xl text-[#14432A] mt-4">
+                Real Homes, Real Care
+              </p>
 
-              <p className="text-white/70 max-w-xl mx-auto font-light leading-relaxed">
+              <p className="font-serif text-[#3f372f] max-w-xl mx-auto mt-2 leading-relaxed">
                 Thoughtful details, meaningful care, and spaces designed to bring a little more peace into everyday life.
               </p>
             </motion.div>
@@ -356,13 +312,13 @@ const AboutPage = () => {
               whileInView="visible"
               viewport={{ once: true }}
               variants={staggerContainer}
-              className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-9"
+              className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6"
             >
-              {galleryImages.map((item, index) => (
+              {galleryImages.map((item) => (
                 <motion.div
                   key={item.caption}
                   variants={fadeInUp}
-                  className="group relative rounded-2xl overflow-hidden shadow-lg border border-[#D8BD83]/20"
+                  className="group overflow-hidden rounded-xl bg-[#F6EBDC] shadow-md border border-[#C9A24A]/15"
                 >
                   <div className="aspect-[4/3] overflow-hidden">
                     <img
@@ -373,55 +329,50 @@ const AboutPage = () => {
                     />
                   </div>
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B2C20]/90 via-[#0B2C20]/10 to-transparent opacity-90" />
-
-                  <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-                    <div className="flex items-center gap-3 text-[#D8BD83] mb-3">
+                  <div className="px-2 py-4 text-center">
+                    <div className="flex items-center justify-center gap-2 text-[#14432A]">
                       {item.icon}
-                      <span className="text-xs font-medium tracking-[0.2em] uppercase">
-                        Emerald Care
-                      </span>
+                      <h3 className="font-playfair italic text-sm sm:text-lg">
+                        {item.caption}
+                      </h3>
                     </div>
-
-                    <h3 className="font-playfair text-2xl sm:text-3xl text-white">
-                      {item.caption}
-                    </h3>
-
-                    <div className="mt-4 w-10 h-px bg-[#C9A24A] transition-all duration-500 group-hover:w-20" />
+                    <p className="font-serif italic text-xs text-[#51483F]/80 mt-1">
+                      Emerald Care
+                    </p>
                   </div>
                 </motion.div>
               ))}
             </motion.div>
-
           </div>
         </section>
 
         {/* FINAL CTA */}
-        <section className="py-20 lg:py-24 bg-[#FBF1E4]">
+        <section className="pb-14 lg:pb-20 bg-[#FBF1E4]">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeInUp}
-            className="max-w-4xl mx-auto px-6 text-center"
+            className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12"
           >
-            <Heart className="w-8 h-8 text-[#C9A24A] mx-auto mb-6" />
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6 rounded-2xl bg-[#14432A] border border-[#C9A24A]/40 px-6 py-8 md:px-10 text-center md:text-left shadow-lg">
+              <div>
+                <h2 className="font-playfair italic text-2xl sm:text-3xl text-[#FBF1E4]">
+                  Your home deserves thoughtful care.
+                </h2>
+                <p className="font-serif text-[#FBF1E4]/85 mt-2 max-w-xl">
+                  Let us help you create a space where you can slow down, reconnect, and enjoy the moments that matter most.
+                </p>
+              </div>
 
-            <h2 className="font-playfair text-4xl md:text-5xl text-[#14432A] mb-6 leading-tight">
-              Your home deserves thoughtful care.
-            </h2>
-
-            <p className="text-[#655B51] text-lg font-light leading-relaxed max-w-2xl mx-auto mb-9">
-              Let us help you create a space where you can slow down, reconnect, and enjoy the moments that matter most.
-            </p>
-
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-3 bg-[#135E4B] hover:bg-[#103D30] text-white px-8 py-4 rounded-full text-sm tracking-wider uppercase font-medium transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1"
-            >
-              Let's Connect
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+              <Link
+                to="/contact"
+                className="inline-flex shrink-0 items-center gap-3 rounded-full bg-gradient-to-r from-[#E2C77E] to-[#C9A24A] px-8 py-3 font-playfair italic text-xl text-[#14432A] shadow-md transition-transform duration-300 hover:-translate-y-1"
+              >
+                Let's Connect
+                <ArrowRight className="w-5 h-5" />
+              </Link>
+            </div>
           </motion.div>
         </section>
 
