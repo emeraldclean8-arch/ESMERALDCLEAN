@@ -13,6 +13,7 @@ import ContactPage from '@/pages/ContactPage';
 import GiftCertificatesPage from '@/pages/GiftCertificatesPage';
 import { Toaster } from '@/components/ui/toaster';
 
+
 // Initialize Stripe with test key
 const stripePromise = loadStripe('pk_test_51234567890abcdefghijklmnopqrstuvwxyz');
 
@@ -30,7 +31,7 @@ function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/services" element={<ServicesPage />} />
-              <Route path="/booking" element={<BookingPage />} />
+            <Route path="/booking" element={<BookingPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/gift-certificates" element={<GiftCertificatesPage />} />
